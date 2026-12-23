@@ -4,15 +4,15 @@ MarderLinuxOS is the desktop edition of MarderLinux, an independent Linux distri
 
 There is no download yet. The small desktop (labwc) has been installed and started on a first real computer, an HP t630. KDE Plasma is being built.
 
-MarderLinux was called MothLinuxServer and Moth OS until December 2026. The old names are still in the code and in the programs.
+MarderLinux was called MothLinuxServer and Moth OS until December 2026. Commands and packages still start with `moth`.
 
 ## Where things are
 
 | Repository | What is in it |
 |---|---|
 | MarderLinuxDesktop | This page. The files of the desktop edition will move here. |
-| [MarderLinuxServer](https://github.com/MothLinuxServer/MarderLinuxServer) | The server edition, and for now the base system, the installer and the desktop (branch `desktop`) |
-| [emperor](https://github.com/MothLinuxServer/emperor) | The package manager of both editions |
+| [MarderLinuxServer](https://github.com/MarderLinux/MarderLinuxServer) | The server edition, and for now the base system, the installer and the desktop (branch `desktop`) |
+| [emperor](https://github.com/MarderLinux/emperor) | The package manager of both editions |
 
 ## License
 
