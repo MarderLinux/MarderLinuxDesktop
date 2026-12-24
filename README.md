@@ -2,7 +2,24 @@
 
 MarderLinuxOS is the desktop edition of MarderLinux, an independent Linux distribution. It is not based on Debian, Arch or any other distribution.
 
-There is no download yet. The small desktop (labwc) has been installed and started on a first real computer, an HP t630. KDE Plasma is being built.
+![The start menu of KDE Plasma in MarderLinuxOS](images/desktop.jpg)
+
+> **Status: early development.** KDE Plasma runs in virtual machines and has not been tried on a real computer yet. The small desktop has been installed and started on a first real computer, an HP t630. The first [packages](https://github.com/MarderLinux/packages) are online, an installation image is not public yet.
+
+## Two desktops
+
+**KDE Plasma** is the full desktop: file manager, terminal, Firefox, system settings, printing, and the app store Discover with programs from Flathub.
+
+| | |
+|---|---|
+| ![The light design with the file manager](images/light.jpg) | ![The terminal with fastfetch](images/terminal.jpg) |
+| ![The system settings](images/settings.jpg) | ![The lock screen](images/lock.jpg) |
+
+**The small desktop** (labwc) is for old computers. With an open terminal it needs about 260 MB of memory.
+
+![The small desktop with fastfetch](images/small-desktop.jpg)
+
+The [handbook](https://github.com/MarderLinux/MarderLinuxServer/blob/main/docs/desktop.md) describes how to use both.
 
 MarderLinux was called MothLinuxServer and Moth OS until December 2026.
 
