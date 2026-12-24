@@ -43,6 +43,7 @@ MarderLinux was called MothLinuxServer and Moth OS until December 2026.
 | MarderLinuxDesktop | This page. The files of the desktop edition will move here. |
 | [MarderLinuxServer](https://github.com/MarderLinux/MarderLinuxServer) | The server edition, and for now the base system, the installer and the desktop (branch `desktop`) |
 | [emperor](https://github.com/MarderLinux/emperor) | The package manager of both editions |
+| [packages](https://github.com/MarderLinux/packages) | The finished packages |
 
 ## License
 
