@@ -6,6 +6,17 @@ MarderLinuxOS is the desktop edition of MarderLinux, an independent Linux distri
 
 > **Status: early development.** KDE Plasma runs in virtual machines and has not been tried on a real computer yet. The small desktop has been installed and started on a first real computer, an HP t630. The first [packages](https://github.com/MarderLinux/packages) are online, an installation image is not public yet.
 
+## What you get
+
+| | |
+|---|---|
+| Internet | Firefox |
+| Files | Dolphin, Ark for archives, Gwenview for pictures, Okular for documents |
+| Text and code | Kate, Konsole |
+| Video and sound | mpv, PipeWire |
+| Printing | CUPS with a page in System Settings |
+| More programs | Discover with Flathub, `emperor` for packages of the system |
+
 ## Two desktops
 
 **KDE Plasma** is the full desktop: file manager, terminal, Firefox, system settings, printing, and the app store Discover with programs from Flathub.
