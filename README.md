@@ -32,7 +32,7 @@ MarderLinuxOS is the desktop edition of MarderLinux, an independent Linux distri
 
 Ten pictures of martens are included as backgrounds, and there is a dark and a light design.
 
-The [handbook](https://github.com/MarderLinux/MarderLinuxServer/blob/main/docs/desktop.md) describes how to use both.
+The [handbook](https://github.com/MarderLinux/MarderLinuxServer/blob/main/docs/desktop.md) describes how to use both, and [Programs](https://github.com/MarderLinux/MarderLinuxServer/blob/main/docs/programs/README.md) has short pages for single programs.
 
 MarderLinux was called MothLinuxServer and Moth OS until December 2026.
 
