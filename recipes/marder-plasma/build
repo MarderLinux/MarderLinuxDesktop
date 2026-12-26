@@ -15,6 +15,42 @@ printf 'enable NetworkManager.service\nenable iwd.service\nenable bluetooth.serv
 # The report of a crashed game can be several gigabytes and would block the computer for minutes
 mkdir -p "$1/usr/lib/systemd/coredump.conf.d" "$1/etc/nftables.d"
 printf '[Coredump]\nProcessSizeMax=256M\nExternalSizeMax=256M\n' > "$1/usr/lib/systemd/coredump.conf.d/50-marder-plasma.conf"
+# A program that does not react must not hold up the shutdown for minutes
+for part in system/user@.service.d user.conf.d system.conf.d; do mkdir -p "$1/usr/lib/systemd/$part"; done
+printf '[Service]\nTimeoutStopSec=20s\n' > "$1/usr/lib/systemd/system/user@.service.d/50-marder-plasma.conf"
+printf '[Manager]\nDefaultTimeoutStopSec=10s\n' > "$1/usr/lib/systemd/user.conf.d/50-marder-plasma.conf"
+printf '[Manager]\nDefaultTimeoutStopSec=30s\n' > "$1/usr/lib/systemd/system.conf.d/50-marder-plasma.conf"
+mkdir -p "$1/usr/lib/systemd/user/plasma-plasmashell.service.d"
+printf '[Service]\nTimeoutStopSec=8s\n' > "$1/usr/lib/systemd/user/plasma-plasmashell.service.d/50-marder-plasma.conf"
+# Ends the desktop before the login sessions, otherwise poweroff takes the screen away from KWin and it crashes
+mkdir -p "$1/usr/lib/marder" "$1/usr/lib/systemd/system/session-.scope.d" "$1/usr/lib/systemd/system/graphical.target.wants"
+printf '[Unit]\nBefore=marder-end-desktop.service\n' > "$1/usr/lib/systemd/system/session-.scope.d/50-marder-plasma.conf"
+cat > "$1/usr/lib/systemd/system/marder-end-desktop.service" <<'EOF'
+[Unit]
+Description=End the desktop before shutdown
+After=dbus.service systemd-logind.service systemd-user-sessions.service sddm.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/true
+ExecStop=/usr/lib/marder/end-desktop
+TimeoutStopSec=15s
+EOF
+ln -s ../marder-end-desktop.service "$1/usr/lib/systemd/system/graphical.target.wants/marder-end-desktop.service"
+cat > "$1/usr/lib/marder/end-desktop" <<'EOF'
+#!/bin/sh
+# Only the user may talk to the own session, and only named services are waited for
+end() {
+	chroot --userspec="$(stat -c %u:%g "$1")" / env XDG_RUNTIME_DIR="$1" systemctl --user stop graphical-session.target 'plasma-*.service'
+}
+for dir in /run/user/*; do
+	[ -S "$dir/systemd/private" ] || continue
+	{ end "$dir" || end "$dir"; } &
+done
+wait
+EOF
+chmod 755 "$1/usr/lib/marder/end-desktop"
 # Finds printers and other computers of the local network by name
 cat > "$1/etc/nftables.d/marder-mdns.nft" <<'EOF'
 add rule inet filter input ip daddr 224.0.0.251 udp dport 5353 accept
