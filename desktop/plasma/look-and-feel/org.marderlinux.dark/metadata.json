@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "MarderLinuxServer"
+            }
+        ],
+        "Category": "",
+        "Description": "The look of MarderLinuxOS",
+        "Id": "org.marderlinux.dark",
+        "License": "MIT",
+        "Name": "Marder Dark",
+        "Version": "1.0",
+        "Website": "https://github.com/MarderLinux"
+    },
+    "X-Plasma-APIVersion": "2"
+}

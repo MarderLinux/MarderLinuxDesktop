@@ -1,0 +1,11 @@
+cups
+dbus
+fontconfig
+glibc
+lcms2
+libjpeg-turbo
+libpng
+libtiff
+pdfio
+poppler
+zlib
