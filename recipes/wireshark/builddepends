@@ -1,0 +1,7 @@
+cmake
+pkgconf
+flex
+bison
+python
+qt6-tools
+speexdsp
