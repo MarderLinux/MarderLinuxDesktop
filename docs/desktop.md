@@ -70,6 +70,23 @@ If Minecraft closes shortly after you join one certain server, the resource pack
 
 The launchers need X11, which Plasma supports.
 
+## Windows programs
+
+Wine runs many Windows programs and games, with 64 and with 32 bits:
+
+```sh
+sudo emperor install wine
+wine setup.exe
+```
+
+The first start takes about half a minute, because Wine sets up its own drive C in `~/.wine`. Programs that you install this way appear in the menu.
+
+`winecfg` opens the settings, `wine uninstaller` removes programs. If nothing works any more, delete the directory `~/.wine`. That removes all Windows programs and their files.
+
+Do not start Wine with `sudo`. A Windows program can read and change your own files, so only start programs that you trust.
+
+Not every program works. The [Wine database](https://appdb.winehq.org) shows what others have tried. For games from Steam, use Steam from Flathub, it brings its own version of Wine.
+
 ## Java
 
 Java comes from our own packages. For most programs, the newest one is right:

@@ -1,0 +1,7 @@
+bison
+flex
+gettext
+lld
+llvm
+pkgconf
+vulkan-headers

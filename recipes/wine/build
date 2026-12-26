@@ -1,0 +1,12 @@
+# The parts for Windows are built with clang, so there is no need for a second compiler
+export CROSSCFLAGS="-O2"
+./configure --prefix=/usr --libdir=/usr/lib --sysconfdir=/etc --localstatedir=/var --enable-archs=x86_64,i386 --with-mingw=clang \
+	--with-x --with-wayland --with-vulkan --with-pulse --with-alsa --with-gstreamer --with-gnutls --with-dbus --with-freetype \
+	--with-fontconfig --with-cups --with-usb --with-udev --without-sdl --without-oss --without-capi --without-gphoto --without-sane \
+	--without-pcsclite --without-opencl --without-krb5 --without-gssapi --disable-tests
+make -j "$JOBS"
+make DESTDIR="$1" install
+find "$1/usr/lib/wine/x86_64-unix" "$1/usr/bin" -type f | while IFS= read -r file; do
+	[ "$(head -c 4 "$file" | od -An -tx1 | tr -d ' ')" != 7f454c46 ] || case $file in *preloader) ;; *) strip --strip-unneeded "$file" ;; esac
+done
+find "$1/usr/lib/wine" -path '*-windows/*' -type f \( -name '*.dll' -o -name '*.exe' -o -name '*.drv' -o -name '*.sys' \) -exec llvm-strip --strip-unneeded {} +
