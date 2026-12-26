@@ -1,0 +1,7 @@
+glibc
+boost
+icu
+libmpdclient
+ncurses
+curl
+readline

@@ -1,0 +1,9 @@
+glibc
+gcc-libs
+sdl2-compat
+libpng
+zlib
+libvorbis
+flac
+freetype
+curl
