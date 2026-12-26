@@ -1,0 +1,8 @@
+glibc
+glib
+cairo
+pango
+gdk-pixbuf
+libxkbcommon
+wayland
+bash

@@ -1,0 +1,4 @@
+dir=$1/usr/lib/jvm/java-17
+mkdir -p "$dir"
+rm -rf src.zip demo sample man bin/java-rmi.cgi jre/bin/java-rmi.cgi
+cp -a . "$dir/"

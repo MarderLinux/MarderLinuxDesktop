@@ -70,6 +70,47 @@ If Minecraft closes shortly after you join one certain server, the resource pack
 
 The launchers need X11, which Plasma supports.
 
+## Java
+
+Java comes from our own packages. For most programs, the newest one is right:
+
+```sh
+sudo emperor install openjdk25
+java -version
+```
+
+Some programs and older versions of Minecraft need an older Java. All of them can be installed at the same time:
+
+| Package | Java | Directory |
+| --- | --- | --- |
+| `openjdk25` | 25, this is the one behind the command `java` | `/usr/lib/jvm/java-25` |
+| `openjdk21` | 21 | `/usr/lib/jvm/java-21` |
+| `openjdk17` | 17 | `/usr/lib/jvm/java-17` |
+| `openjdk8` | 8 | `/usr/lib/jvm/java-8` |
+
+To start a program with an older one, write its path:
+
+```sh
+/usr/lib/jvm/java-8/bin/java -jar program.jar
+```
+
+## Our own browser, an experiment
+
+`marder-engine` is a browser with an engine of its own. It does not contain Firefox or Chromium.
+
+```sh
+sudo emperor install marder-engine
+marder-engine
+```
+
+It shows simple pages with text, pictures, colours and links. There is no JavaScript yet, so most large websites do not work. Do not enter passwords in it. For every day, use Firefox.
+
+| Keys | |
+| --- | --- |
+| Ctrl+L | Type an address |
+| Ctrl+T | New tab |
+| Alt+Left, Alt+Right | Back and forward |
+
 ## Seeing the desktop from another computer
 
 You have to be logged in on the desktop already, and SSH must be on (`sudo systemctl enable --now sshd`). The picture only goes through SSH. Nothing else can connect to it from the network.

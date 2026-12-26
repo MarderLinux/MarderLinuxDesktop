@@ -1,0 +1,29 @@
+cd engine
+mkdir vendor cargo
+while read -r url; do
+	name=${url##*/}
+	case $name in *.crate) ;; *) continue ;; esac
+	tar -xf "$SOURCES/$name" -C vendor --no-same-owner
+	printf '{"files":{},"package":"%s"}' "$(sha256sum "$SOURCES/$name" | cut -d ' ' -f 1)" > "vendor/${name%.crate}/.cargo-checksum.json"
+done < "$recipe/sources"
+# Where the fonts are here
+sed -i 's|/usr/share/fonts/truetype/dejavu/|/usr/share/fonts/dejavu/|' app/src/main.rs
+export CARGO_HOME="$PWD/cargo" CARGO_NET_OFFLINE=true
+printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "%s"\n' "$PWD/vendor" > cargo/config.toml
+cargo test --release --frozen --workspace -j "$JOBS"
+cargo build --release --frozen --bin marder-browser -j "$JOBS"
+# The name marder-browser belongs to the browser for every day
+install -D -m 755 target/release/marder-browser "$1/usr/bin/marder-engine"
+install -D -m 644 assets/marder.png "$1/usr/share/icons/hicolor/256x256/apps/marder-engine.png"
+mkdir -p "$1/usr/share/applications"
+cat > "$1/usr/share/applications/marder-engine.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Marder Browser (Experiment)
+Comment=Browser with an engine of its own
+Comment[de]=Browser mit eigenem Kern
+Exec=marder-engine
+Icon=marder-engine
+Terminal=false
+Categories=Network;
+EOF

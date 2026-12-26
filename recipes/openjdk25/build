@@ -1,0 +1,6 @@
+dir=$1/usr/lib/jvm/java-25
+mkdir -p "$dir"
+rm -rf src.zip demo sample man bin/java-rmi.cgi jre/bin/java-rmi.cgi
+cp -a . "$dir/"
+mkdir -p "$1/usr/bin"
+for file in "$dir"/bin/*; do ln -s "../lib/jvm/java-25/bin/${file##*/}" "$1/usr/bin/${file##*/}"; done

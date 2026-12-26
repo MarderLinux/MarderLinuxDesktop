@@ -1,0 +1,5 @@
+libxi
+libxinerama
+libxrandr
+pkgconf
+rust

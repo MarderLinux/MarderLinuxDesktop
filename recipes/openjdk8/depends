@@ -1,0 +1,11 @@
+alsa-lib
+dejavu-fonts
+fontconfig
+gcc-libs
+glibc
+libx11
+libxext
+libxi
+libxrender
+libxtst
+zlib
