@@ -1,0 +1,8 @@
+doxygen
+gcc-libs
+glibc
+kholidays
+ki18n
+qt6-base
+qt6-location
+qt6-tools
