@@ -1,0 +1,7 @@
+glibc
+glib
+gtk3
+cairo
+pango
+json-c
+gtk4
