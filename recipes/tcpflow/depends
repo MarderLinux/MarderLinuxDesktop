@@ -1,0 +1,7 @@
+boost
+cairo
+gcc-libs
+glibc
+libpcap
+sqlite
+zlib
