@@ -1,0 +1,5 @@
+python
+python-pygobject
+gtk3
+xfce4-panel
+python-psutil
