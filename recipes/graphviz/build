@@ -1,0 +1,3 @@
+./configure $options --disable-swig --without-x --without-gtk --without-libgd --without-gdk-pixbuf --without-rsvg --without-poppler --without-webp --with-included-ltdl
+make -j "$JOBS"
+make DESTDIR="$1" install
