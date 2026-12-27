@@ -1,0 +1,10 @@
+gcc-libs
+glibc
+kcrash
+kdoctools
+ki18n
+knotifications
+kstatusnotifieritem
+kwindowsystem
+kxmlgui
+qt6-base
