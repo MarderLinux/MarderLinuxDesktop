@@ -1,0 +1,8 @@
+cairo
+glib
+glibc
+gmp
+libpng
+pango
+readline
+sqlite
