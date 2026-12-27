@@ -145,6 +145,7 @@ xfreerdp3 /v:127.0.0.1:3390 /u:USER
 ```
 
 On Windows, start the program that is already there with `mstsc /v:127.0.0.1:3390 /prompt`. A warning about the certificate is normal, because it is made new every time.
+
 System Settings also has a page called Remote Desktop. It opens the desktop without SSH and is off. The firewall blocks it until you open its port.
 
 You can use mouse and keyboard, and Ctrl+C in the SSH window ends it.

@@ -4,7 +4,7 @@ MarderLinuxOS is the desktop edition of MarderLinux, an independent Linux distri
 
 ![The start menu of KDE Plasma in MarderLinuxOS](images/desktop.jpg)
 
-> **Status: early development.** KDE Plasma runs in virtual machines and on a first real computer. The first [packages](https://github.com/MarderLinux/packages) are online, an installation image is not public yet.
+> **Status: early development.** KDE Plasma runs in virtual machines and on the first real computers. The first [packages](https://github.com/MarderLinux/packages) are online, an installation image is not public yet.
 
 ## What you get
 
