@@ -1,6 +1,4 @@
-mkdir -p dict "$1/usr/share/hunspell" "$1/usr/share/licenses/$name"
+mkdir -p dict "$1/usr/share/hunspell" "$1/usr/share/licenses/hunspell-es"
 python3 -m zipfile -e "$SOURCES/es_ES.oxt" dict
-for f in dict/es_*.aff dict/es_*.dic; do
-    install -m 644 "$f" "$1/usr/share/hunspell/"
-done
-find dict -type f \( -iname "*license*.txt" -o -iname "copying*" -o -iname "license" \) -exec cp --parents {} "$1/usr/share/licenses/$name/" \;
+install -m 644 dict/es_*.aff dict/es_*.dic "$1/usr/share/hunspell/"
+install -m 644 dict/LICENSE.md dict/GPLv3.txt dict/LGPLv*.txt dict/MPL-1.1.txt "$1/usr/share/licenses/hunspell-es/"
