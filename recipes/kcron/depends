@@ -1,0 +1,12 @@
+gcc-libs
+glibc
+kauth
+kcmutils
+kconfigwidgets
+kdoctools
+ki18n
+kiconthemes
+kio
+kirigami-addons
+qt6-base
+qt6-declarative
