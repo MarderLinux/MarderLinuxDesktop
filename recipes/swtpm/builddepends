@@ -1,0 +1,8 @@
+autoconf
+automake
+bash
+gawk
+libtool
+python
+pkgconf
+iproute2

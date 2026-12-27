@@ -1,0 +1,11 @@
+glibc
+libtpms
+openssl
+gnutls
+json-glib
+libseccomp
+libtasn1
+bash
+coreutils
+grep
+sed
