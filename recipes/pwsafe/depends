@@ -1,0 +1,6 @@
+gcc-libs
+glibc
+libxmu
+ncurses
+openssl
+readline
