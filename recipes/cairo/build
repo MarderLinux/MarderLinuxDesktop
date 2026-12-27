@@ -1,6 +1,8 @@
 meson setup build --prefix=/usr --sbindir=bin --libdir=lib --libexecdir=lib --sysconfdir=/etc --localstatedir=/var \
 	--buildtype=release --wrap-mode=nodownload \
 	-Dfontconfig=enabled -Dfreetype=enabled -Dglib=enabled -Dpng=enabled -Dzlib=enabled -Dxlib=enabled \
-	-Dxcb=disabled -Dtests=disabled -Dspectre=disabled -Dsymbol-lookup=disabled
-ninja -C build
+	-Dxcb=enabled -Dtests=disabled -Dspectre=disabled -Dsymbol-lookup=disabled
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
+# Only for people who work on cairo
+rm -rf "$1/usr/bin/cairo-trace" "$1/usr/lib/cairo"
