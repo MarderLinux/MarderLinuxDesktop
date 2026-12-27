@@ -1,0 +1,7 @@
+bash
+gcc-libs
+glibc
+libexif
+libjpeg-turbo
+libtool
+libusb
