@@ -1,0 +1,7 @@
+bash
+gcc-libs
+gettext
+glibc
+gnutls
+gtk3
+libgcrypt
