@@ -1,0 +1,15 @@
+glibc
+zlib
+libpng
+libjpeg-turbo
+libtiff
+freetype
+fontconfig
+lcms2
+jbig2dec
+openjpeg2
+libpaper
+libidn2
+dbus
+bash
+brotli
