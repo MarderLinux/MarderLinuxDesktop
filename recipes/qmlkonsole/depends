@@ -1,0 +1,11 @@
+gcc-libs
+glibc
+ki18n
+kirigami
+kirigami-addons
+kpty
+kwindowsystem
+qt6-5compat
+qt6-base
+qt6-declarative
+qt6-svg
