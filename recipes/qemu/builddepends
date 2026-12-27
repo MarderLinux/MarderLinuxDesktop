@@ -1,0 +1,15 @@
+python
+meson
+ninja
+pkgconf
+glib
+zlib
+pixman
+gnutls
+libslirp
+dtc
+capstone
+python-setuptools
+python-pip
+python-wheel
+python-packaging
