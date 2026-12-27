@@ -1,0 +1,13 @@
+bash
+freetype
+gcc-libs
+glibc
+libjpeg-turbo
+libpng
+libsm
+libx11
+libxinerama
+libxpm
+libxrandr
+libxrender
+pango
