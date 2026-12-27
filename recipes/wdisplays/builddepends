@@ -1,0 +1,5 @@
+libepoxy
+meson
+ninja
+pkgconf
+wayland-protocols
