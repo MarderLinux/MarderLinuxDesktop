@@ -6,7 +6,7 @@ meson setup build --prefix=/usr --sbindir=bin --libdir=lib --libexecdir=lib --sy
 	-Dlibsystemd=enabled -Dlogind=enabled -Dsystemd-user-service=enabled -Dreadline=enabled -Dflatpak=enabled \
 	-Djack-devel=true -Dlibjack-path=/usr/lib -Dlibv4l2-path=/usr/lib/pipewire/v4l2 -Drlimits-install=false \
 	-Dudevrulesdir=/usr/lib/udev/rules.d
-ninja -C build
+ninja -C build -j "$JOBS"
 DESTDIR="$1" ninja -C build install
 # Programs that only know ALSA use it too
 mkdir -p "$1/etc/alsa/conf.d" "$1/usr/lib/systemd/user/sockets.target.wants"
