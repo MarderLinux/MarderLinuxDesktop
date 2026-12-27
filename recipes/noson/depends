@@ -1,0 +1,6 @@
+flac
+gcc-libs
+glibc
+libpulse
+openssl
+zlib
