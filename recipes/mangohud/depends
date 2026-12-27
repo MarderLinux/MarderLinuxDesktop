@@ -1,0 +1,15 @@
+glibc
+gcc-libs
+dbus
+glfw
+glslang
+libx11
+libxkbcommon
+libxrandr
+mesa
+nlohmann-json
+sdl2-compat
+spdlog
+vulkan-loader
+wayland
+python
