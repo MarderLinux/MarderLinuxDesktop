@@ -1,0 +1,16 @@
+gcc-libs
+glibc
+karchive
+kconfig
+kcoreaddons
+kdbusaddons
+kdoctools
+ki18n
+kio
+kwidgetsaddons
+kxmlgui
+perl
+php
+python
+qt6-base
+qt6-tools
